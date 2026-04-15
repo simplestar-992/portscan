@@ -1,74 +1,101 @@
-# PORTSCAN
+# PortScan | Fast TCP Port Scanner
 
-```
-🛠️ portscan 🛠️
-╔══════════════════╗
-║   PORTSCAN       ║
-╚══════════════════╝
-```
+![Network Scanner](https://img.shields.io/badge/Purpose-Network%20Scanner-cyan?style=for-the-badge)
+![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?style=for-the-badge&logo=go)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-> A powerful tool built for modern developers
+---
 
-## ✨ Features
+## Fast TCP Port Scanning
 
-- 🚀 Blazing fast performance
-- 💎 Clean and intuitive API
-- 🔧 Zero configuration needed
-- 🛡️ Secure by default
-- 📦 Single binary, no dependencies
+A blazing fast, concurrent TCP port scanner for network administrators and security professionals.
 
-## 📥 Installation
+**Use it for:**
+- Network inventory and auditing
+- Finding open services on servers
+- Security assessments
+- Debugging connectivity issues
+
+---
+
+## Features
+
+- 🚀 **Concurrent scanning** - Scan multiple ports in parallel
+- 🎯 **Custom port ranges** - Scan specific ports or ranges
+- 📊 **Service detection** - Identifies common services
+- 📝 **Multiple output formats** - Text, JSON
+- 🔒 **Configurable timeouts** - Adjust for slow networks
+- 📦 **Single binary** - No dependencies
+
+---
+
+## Installation
 
 ```bash
 git clone https://github.com/simplestar-992/portscan.git
 cd portscan
-go build -o portscan .
-./portscan --help
+go build -o portscan -ldflags="-s -w"
 ```
-
-## 🚀 Quick Start
-
-```bash
-./portscan -h
-```
-
-## 🧪 Examples
-
-```bash
-# Example 1
-./portscan status
-
-# Example 2  
-./portscan --verbose
-
-# Example 3
-./portscan help
-```
-
-## 📊 Project Info
-
-| Property | Value |
-|----------|-------|
-| Language | Go 🟢 |
-| Status | Active |
-| License | MIT |
-
-## 🤝 Contributing
-
-Contributions welcome! Open an issue or PR.
-
-## 📄 License
-
-MIT © **simplestar-992**
 
 ---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/portscan-yellow-yellow?style=for-the-badge" alt=""/>
-  <img src="https://img.shields.io/github/v/tag/simplestar-992/portscan?style=for-the-badge" alt=""/>
-  <img src="https://img.shields.io/github/license/simplestar-992/portscan?style=for-the-badge" alt=""/>
-</p>
+## Usage
 
-<p align="center">
-  Built with ❤️ by <a href="https://github.com/simplestar-992">simplestar-992</a>
-</p>
+```bash
+# Scan common ports on localhost
+./portscan -host localhost
+
+# Scan specific port range
+./portscan -host 192.168.1.1 -start 1 -end 1000
+
+# Scan with service detection
+./portscan -host scanme.nmap.org -services
+
+# JSON output for scripting
+./portscan -host example.com -json results.json
+
+# Concurrent scanning (default 100)
+./portscan -host example.com -concurrency 200
+```
+
+---
+
+## Examples
+
+```bash
+# Quick scan of top 100 ports
+./portscan -host 10.0.0.1 -top 100
+
+# Full scan of all ports
+./portscan -host 10.0.0.1 -start 1 -end 65535
+
+# Scan common web ports
+./portscan -host example.com -ports 80,443,8080,8443
+
+# Save results
+./portscan -host example.com -json scan.json
+```
+
+---
+
+## Output
+
+```
+PortScan Results for: example.com
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   open     http
+443/tcp  open     https
+3306/tcp filtered mysql
+8080/tcp open     http-proxy
+
+Scanned 100 ports in 2.3s
+```
+
+---
+
+## License
+
+MIT © 2024 [simplestar-992](https://github.com/simplestar-992)
