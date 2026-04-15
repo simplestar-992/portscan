@@ -1,30 +1,27 @@
-# $(basename $(pwd) | tr '[:lower:]' '[:upper:]')
+# PORTSCAN
 
-## Description
-
-A high-performance tool built with Go.
+**Fast TCP Port Scanner**
 
 ## Features
 
 - 🚀 Fast and efficient
-- 📦 Single binary, no dependencies
+- 📦 Single binary, no dependencies  
 - 🔧 Easy to use
+- 🔒 Secure by design
 
 ## Installation
 
-\`\`\`bash
-go install github.com/simplestar-992/$(basename $(pwd))@latest
-\`\`\`
+```bash
+git clone https://github.com/simplestar-992/portscan.git
+cd portscan
+go build -o portscan .
+```
 
 ## Usage
 
-\`\`\`bash
-# Basic usage
-$(basename $(pwd)) [options]
-
-# Help
-$(basename $(pwd)) --help
-\`\`\`
+```bash
+./portscan --help
+```
 
 ## License
 
